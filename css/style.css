@@ -68,6 +68,7 @@
 
 #navbar-container ul li a{
   display: block;
+  overflow: hidden;
   padding: 0 1vw;
   color: #fff;
   text-decoration: none;
@@ -75,8 +76,8 @@
 }
 
 #selected{
-  border-bottom-style: double;
-  border-color: #ffd700;
+  border: 1.5px solid #ffd700;
+  margin: -1.5px 0;
 }
 
 #navbar-container a:hover{
