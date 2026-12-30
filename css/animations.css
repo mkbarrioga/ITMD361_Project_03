@@ -7,7 +7,30 @@
 }
 
 #pp{
-  animation: 1.5s linear infinite running ppBorder;
+ animation: none;
+ border-image: none;
+ border-color: rgba(255, 215, 0, 0.7);
+}
+
+@property --profile-light-x{
+ syntax: "<length-percentage>";
+ inherits: false;
+ initial-value: 4px;
+}
+
+@property --profile-light-y{
+ syntax: "<length-percentage>";
+ inherits: false;
+ initial-value: 4px;
+}
+
+/* Travel clockwise on the centerline of each side. The fixed mask clips
+   the radial highlight to the gold frame, including at each corner. */
+@keyframes outlineGlow{
+ 0%, 100%{--profile-light-x: 4px; --profile-light-y: 4px;}
+ 24.3%{--profile-light-x: calc(100% - 4px); --profile-light-y: 4px;}
+ 50%{--profile-light-x: calc(100% - 4px); --profile-light-y: calc(100% - 4px);}
+ 74.3%{--profile-light-x: 4px; --profile-light-y: calc(100% - 4px);}
 }
 
 .shine{ 
@@ -30,13 +53,6 @@
   50% {border-color: #ffa500;}
 }
 
-@keyframes ppBorder{
-  100%{border-image: radial-gradient(at 0% 100%, #ffffff 10px, rgba(235, 212, 184, 0.836) 50%, rgba(233, 206, 174, 0.836) 80%, rgb(220, 171, 110) 90%)1;}
-  80%{border-image: radial-gradient(at 20% 80%, #ffffff 10px, rgba(235, 212, 184, 0.836) 50%, rgba(233, 206, 174, 0.836) 80%, rgb(220, 171, 110) 90%)1;}
-  40%{border-image: radial-gradient(at 80% 20%, #ffffff 10px, rgba(235, 212, 184, 0.836) 50%, rgba(233, 206, 174, 0.836) 80%, rgb(220, 171, 110) 90%)1;}
-  20%{border-image: radial-gradient(at 100% 0%, #ffffff 10px, rgba(235, 212, 184, 0.836) 50%, rgba(233, 206, 174, 0.836) 80%, rgb(220, 171, 110) 90%)1;}
-  0%{border-image: radial-gradient(at 0% 100%, #ffffff 10px, rgba(235, 212, 184, 0.836) 50%, rgba(233, 206, 174, 0.836) 80%, rgb(220, 171, 110) 90%)1;}
-}
 
 @keyframes textAnim{
   to{background-position: 250% center;}
